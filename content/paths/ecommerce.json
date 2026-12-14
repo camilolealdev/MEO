@@ -22,6 +22,10 @@
     "customer-retention-framework",
     "personalization-at-scale",
     "vibe-marketing",
-    "agentic-commerce-optimization"
+    "agentic-commerce-optimization",
+    "social-search-optimization",
+    "causal-incrementality-geo-experiments",
+    "profit-and-ltv-value-optimization",
+    "retail-media-network-optimization"
   ]
 }

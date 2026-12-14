@@ -2,10 +2,10 @@
 
 Creado y curado por [easy-marketing.xyz](https://easy-marketing.xyz). Licencia propietaria: ver [LICENSE](LICENSE).
 
-Plataforma de aprendizaje para profesionales de marketing digital. Contiene **120 frameworks de marketing** organizados en **6 rutas de aprendizaje** con modelo freemium y tres niveles de acceso.
+Plataforma de aprendizaje para profesionales de marketing digital. Contiene **125 frameworks de marketing** organizados en **6 rutas de aprendizaje** con modelo freemium y tres niveles de acceso.
 
 **Producción:** https://meo-steel.vercel.app  
-**Repositorio:** https://github.com/Coorops25/MEO
+**Repositorio:** https://github.com/camilolealdev/MEO
 
 ---
 
@@ -22,7 +22,7 @@ Plataforma de aprendizaje para profesionales de marketing digital. Contiene **12
 | Animaciones | Framer Motion 12 |
 | Email | Resend (magic links) |
 | Pagos | Stripe · MercadoPago · PayPal |
-| Contenido | MDX (120 archivos) + JSON (6 rutas) |
+| Contenido | MDX (125 archivos) + JSON (6 rutas) |
 | Deploy | Vercel (región iad1) |
 
 ---
@@ -95,7 +95,7 @@ meo-platform/
 ├── types/
 │   └── next-auth.d.ts              # Augmentación de tipos Session/User
 ├── content/
-│   ├── frameworks/                 # 120 archivos MDX (#001–#120)
+│   ├── frameworks/                 # 125 archivos MDX (#001–#125)
 │   └── paths/                      # 6 archivos JSON de rutas
 ├── scripts/
 │   └── convert-content.ts          # Convierte texto plano a MDX
@@ -279,7 +279,7 @@ export const config = {
 Los frameworks se asignan por tier en el frontmatter MDX:
 - Frameworks #001–#008: `tier: "free"`
 - Frameworks #009–#080: `tier: "pro"`
-- Frameworks #081–#120: `tier: "agency"`
+- Frameworks #081–#125: `tier: "agency"`
 
 ---
 
@@ -290,14 +290,14 @@ Los frameworks se asignan por tier en el frontmatter MDX:
 | Ruta | Archivo | Descripción |
 |------|---------|-------------|
 | `/` | `app/(marketing)/page.tsx` | Landing: hero, 8 frameworks, 6 rutas, stats, Schema.org |
-| `/curso` | `app/(marketing)/curso/page.tsx` | Catálogo completo de 120 frameworks por categoría |
+| `/curso` | `app/(marketing)/curso/page.tsx` | Catálogo completo de 125 frameworks por categoría |
 | `/precios` | `app/(marketing)/precios/page.tsx` | Pricing con selector Stripe/MercadoPago/PayPal |
 | `/login` | `app/(auth)/login/page.tsx` | Login Google + magic link |
 | `/register` | `app/(auth)/register/page.tsx` | Registro Google + magic link |
 | `/learn/[slug]` | `app/learn/[slug]/page.tsx` | Detalle framework (MDXRemote + TierGate) |
 | `/learn/ruta/[slug]` | `app/learn/ruta/[slug]/page.tsx` | Detalle ruta de aprendizaje |
 | `/robots.txt` | `app/robots.ts` | Auto-generado por Next.js |
-| `/sitemap.xml` | `app/sitemap.ts` | 120 frameworks + 6 rutas + core pages |
+| `/sitemap.xml` | `app/sitemap.ts` | 125 frameworks + 6 rutas + core pages |
 
 ### Protegidas (requieren sesión)
 
@@ -305,7 +305,7 @@ Los frameworks se asignan por tier en el frontmatter MDX:
 |------|---------|-------------|
 | `/onboarding` | `app/(auth)/onboarding/page.tsx` | Selección de perfil tras primer login |
 | `/dashboard` | `app/(dashboard)/dashboard/page.tsx` | Panel principal, stats, primeros frameworks |
-| `/aprender` | `app/(dashboard)/aprender/page.tsx` | Los 120 frameworks con tier gating |
+| `/aprender` | `app/(dashboard)/aprender/page.tsx` | Los 125 frameworks con tier gating |
 | `/mi-ruta` | `app/(dashboard)/mi-ruta/page.tsx` | Las 6 rutas de aprendizaje |
 | `/progreso` | `app/(dashboard)/progreso/page.tsx` | Historial de progreso |
 
@@ -415,7 +415,7 @@ Recibe eventos de PayPal.
 
 ### Frameworks — `content/frameworks/`
 
-120 archivos MDX. Estructura del frontmatter:
+125 archivos MDX. Estructura del frontmatter:
 
 ```yaml
 ---
@@ -522,7 +522,7 @@ vercel env pull .env.local     # Descarga al entorno local
 
 ```bash
 # Clonar repositorio
-git clone https://github.com/Coorops25/MEO.git
+git clone https://github.com/camilolealdev/MEO.git
 cd meo-platform
 
 # Instalar dependencias
@@ -548,7 +548,7 @@ Abre http://localhost:3000.
 | Email | `master871017@meo.com` |
 | Contraseña | `Admin123!` |
 | Rol | `admin` |
-| Tier | `agency` (acceso completo a 120 frameworks) |
+| Tier | `agency` (acceso completo a 125 frameworks) |
 
 ### Scripts de utilidad
 
@@ -694,7 +694,7 @@ app/layout.tsx
 - Homepage (priority: 1.0)
 - /curso (priority: 0.9)
 - /precios (priority: 0.8)
-- 120 frameworks: `free` → priority 0.9, `pro`/`agency` → priority 0.7
+- 125 frameworks: `free` → priority 0.9, `pro`/`agency` → priority 0.7
 - 6 rutas de aprendizaje (priority: 0.8)
 
 ### robots.txt

@@ -4,15 +4,17 @@ import { FrameworkCard } from "@/components/ui/FrameworkCard";
 import { PathsShowcase } from "@/components/marketing/PathsShowcase";
 
 export default function HomePage() {
-  const frameworks = getAllFrameworks().slice(0, 8);
+  const allFrameworks = getAllFrameworks();
+  const frameworkCount = allFrameworks.length;
+  const frameworks = allFrameworks.slice(0, 8);
   const paths = getAllPaths();
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Course",
     name: "MEO — Marketing Engine Optimization",
-    description: "Sistema completo de 120 frameworks de marketing digital integrado con IA.",
-    provider: { "@type": "Organization", name: "MEO", url: "https://meo.com" },
+    description: `Sistema MEO con ${frameworkCount} frameworks de marketing y rutas de aprendizaje.`,
+    provider: { "@type": "Organization", name: "MEO", url: "https://meo-steel.vercel.app" },
     offers: [
       { "@type": "Offer", price: "0", priceCurrency: "USD", name: "Explorer" },
       { "@type": "Offer", price: "29", priceCurrency: "USD", name: "Practitioner" },
@@ -24,7 +26,7 @@ export default function HomePage() {
     <>
       {/* Safe: jsonLd is 100% static server data, never user-supplied */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Hero />
+      <Hero frameworkCount={frameworkCount} />
       <section className="max-w-6xl mx-auto px-6 py-24">
         <div className="text-center mb-12">
           <h2 className="font-display font-bold text-4xl text-gray-900 mb-3">
@@ -55,14 +57,14 @@ export default function HomePage() {
       </section>
       <section className="max-w-6xl mx-auto px-6 py-24 text-center">
         <h2 className="font-display font-bold text-4xl text-gray-900 mb-16">
-          El sistema más <span className="gradient-text">completo</span> del mundo
+          Explora, aplica y <span className="gradient-text">mide</span>
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {[
-            { value: "120", label: "Frameworks integrados" },
-            { value: "981+", label: "Páginas de contenido" },
+            { value: String(frameworkCount), label: "Frameworks documentados" },
+            { value: "8", label: "Frameworks core abiertos" },
             { value: "6", label: "Rutas guiadas" },
-            { value: "+250%", label: "ROI promedio 12 meses" },
+            { value: "2026", label: "Revisión del catálogo" },
           ].map(s => (
             <div key={s.label} className="text-center">
               <div className="font-display font-bold text-5xl gradient-text mb-2">{s.value}</div>

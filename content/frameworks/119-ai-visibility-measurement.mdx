@@ -4,7 +4,8 @@ number: 119
 slug: "ai-visibility-measurement"
 category: "emergente"
 tier: "agency"
-estimatedMinutes: 40
+estimatedMinutes: 45
+updatedAt: "2026-12-14"
 paths: ["seo-total","enterprise","ia-futuro"]
 resources:
   - title: "Blog oficial de Google Search"
@@ -13,6 +14,12 @@ resources:
   - title: "Google Search Central"
     url: "https://developers.google.com/search"
     desc: "Documentación oficial de SEO de Google"
+  - title: "Search Console - informe de IA generativa"
+    url: "https://support.google.com/webmasters/answer/16984139?hl=en"
+  - title: "Search Console - lanzamiento 1 diciembre 2026"
+    url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+  - title: "Search Console API - lanzamiento 9 diciembre 2026"
+    url: "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms?hl=en"
 ---
 
 ## Definición base
@@ -49,11 +56,13 @@ No hay un multiplicador fiable. Las cifras publicadas varían mucho: el tráfico
 - Tendencias interpretables: 2-3 meses
 ---
 
-## Advertencias de datos (actualizado en 2026)
+## Advertencias y nuevas métricas verificadas (14 diciembre 2026)
 
 - **Cobertura de AI Overviews**: las cifras de herramientas de terceros no son una métrica oficial de Google y varían por país, consulta y fecha.
-- **Medición propia**: Search Console ofrece un reporte de rendimiento generativo para consultar impresiones en AI Overviews, AI Mode y funciones generativas de Discover.
-- **Lectura correcta**: separar impresiones, citaciones, clics, sesiones asistidas y conversiones. No tratar una impresión generativa como una visita.
+- **Medición propia**: desde 2026 Search Console ofrece un informe de rendimiento de IA generativa. Desde el **1 de diciembre de 2026** incorporó clics, CTR, query groups, impression share y property groups para las superficies compatibles. Verificar la dimensión y el denominador al interpretar datos.
+- **API de Search Console**: el **9 de diciembre de 2026** Google documentó el parámetro `scope=generativeAi` para consultar métricas compatibles con el informe, con histórico desde el 18 de mayo de 2026. No asumir filas cuando no hay impresiones.
+- **Propiedades de plataformas**: cuando se usan propiedades social/video y agrupaciones, documentar superficies y evitar duplicación de métricas.
+- **Lectura correcta**: distinguir impresiones, enlaces/citas, clics, sesiones y conversiones. Una impresión no equivale a una visita ni a una recomendación favorable.
 - **Cero clics**: 68% de las búsquedas de EE.UU. en 2026 (SparkToro/Similarweb) incluye cualquier búsqueda sin clic, no solo las afectadas por IA.
 - Los modelos de "tráfico vs. influencia" son metodologías de proveedores, no estándares independientes.
 
@@ -94,4 +103,7 @@ GEO (#20), AEO (#2), LLMO (#5), Attribution Modeling (#43), Unified Measurement 
 
 ## Fuentes
 
-- Investigación MEO 2026 (Search Atlas, Rise at Seven, Relevant Audience, Peec AI; mayormente fuentes de proveedor)
+- [Google Search Console - IA generativa](https://support.google.com/webmasters/answer/16984139?hl=en)
+- [Google Search Central - 1 diciembre 2026](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights)
+- [Google Search Central - 9 diciembre 2026, API](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms?hl=en)
+- Investigación exploratoria MEO de proveedores de trackers; no es validación independiente.
