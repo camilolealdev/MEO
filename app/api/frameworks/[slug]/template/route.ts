@@ -1,6 +1,9 @@
 import { getFrameworkTemplate } from "@/lib/framework-tools";
 
-export const dynamic = "force-static";
+import { auth } from "@/lib/auth";
+import { hasAccess } from "@/lib/tiers";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(
   _request: Request,
@@ -13,11 +16,19 @@ export async function GET(
     return new Response("Framework no encontrado", { status: 404 });
   }
 
+  const session = await auth();
+  if (!hasAccess(session?.user?.tier ?? "free", result.framework.tier)) {
+    return new Response("Acceso restringido", {
+      status: session?.user?.id ? 403 : 401,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+
   return new Response(result.markdown, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Content-Disposition": `attachment; filename="${result.framework.slug}-template.md"`,
-      "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+      "Cache-Control": "private, no-store",
     },
   });
 }
