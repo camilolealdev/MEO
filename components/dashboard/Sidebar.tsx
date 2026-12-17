@@ -9,6 +9,9 @@ const NAV = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/aprender", icon: BookOpen, label: "Explorar" },
   { href: "/mi-ruta", icon: Map, label: "Rutas" },
+  { href: "/intelligence", icon: Map, label: "Intelligence" },
+  { href: "/evidence", icon: BookOpen, label: "Evidence" },
+  { href: "/execution", icon: TrendingUp, label: "Execution Lab" },
   { href: "/progreso", icon: TrendingUp, label: "Progreso" },
   { href: "/cuenta", icon: UserCog, label: "Mi cuenta" },
 ];

@@ -1,0 +1,4 @@
+import {getAllFrameworks} from "@/lib/content";
+import {evidenceInventory} from "@/lib/meo-evidence";
+import Link from "next/link";
+export default function Page(){const items=evidenceInventory(getAllFrameworks(),new Date().toISOString());return <div className="p-8 max-w-5xl"><h1 className="text-3xl font-bold">MEO Evidence</h1><p className="my-4">Inventario documental: fechas declaradas y referencias HTTPS. No verifica afirmaciones ni disponibilidad de enlaces. Todas las afirmaciones permanecen sin verificar.</p><p>{items.length} fichas · {items.filter(i=>i.freshness!=="within-window").length} pendientes de revisión o sin fecha.</p>{items.map(i=><article className="border rounded p-4 my-2" key={i.slug}><Link className="font-bold text-violet-700" href={"/learn/"+i.slug}>{i.title}</Link><p>{i.lastUpdated??"Sin fecha"} · {i.freshness} · {i.sources.length} referencias declaradas</p></article>)}</div>}
