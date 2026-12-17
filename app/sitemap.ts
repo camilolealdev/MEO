@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((fw) => fw.tier === "free")
     .map((fw) => ({
       url: `${baseUrl}/learn/${fw.slug}`,
-      lastModified: new Date(),
+      ...(fw.lastUpdated ? { lastModified: new Date(fw.lastUpdated) } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.9,
     }));
