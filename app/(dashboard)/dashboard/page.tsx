@@ -6,6 +6,7 @@ import { getAllFrameworks } from "@/lib/content";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { FrameworkCard } from "@/components/ui/FrameworkCard";
 import Link from "next/link";
+import { hasAccess } from "@/lib/tiers";
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -13,7 +14,8 @@ export default async function DashboardPage() {
   const tier = session?.user?.tier ?? "free";
   const name = session?.user?.name?.split(" ")[0] ?? "estudiante";
   const allFrameworks = getAllFrameworks();
-  const recentFrameworks = allFrameworks.slice(0, 4);
+  const available = allFrameworks.filter(fw => hasAccess(tier, fw.tier));
+  const completed = new Set<string>();
 
   let completedCount = 0;
   let activePathsCount = 0;
@@ -22,11 +24,13 @@ export default async function DashboardPage() {
       db.query.progress.findMany({ where: eq(progress.userId, userId) }),
       db.query.pathEnrollments.findMany({ where: eq(pathEnrollments.userId, userId) }),
     ]);
-    completedCount = progressRows.length;
+    for (const row of progressRows) completed.add(row.frameworkSlug);
+    completedCount = available.filter(fw => completed.has(fw.slug)).length;
     activePathsCount = pathRows.filter(p => !p.completedAt).length;
   }
 
-  const pct = allFrameworks.length > 0 ? Math.round((completedCount / allFrameworks.length) * 100) : 0;
+  const pct = available.length > 0 ? Math.round((completedCount / available.length) * 100) : 0;
+  const recentFrameworks = available.filter(fw => !completed.has(fw.slug)).slice(0, 4);
 
   return (
     <div className="p-8 max-w-5xl">
@@ -37,7 +41,7 @@ export default async function DashboardPage() {
           <ProgressRing value={pct} size={70} />
           <div>
             <p className="font-display font-bold text-2xl text-gray-900">{completedCount}</p>
-            <p className="text-sm text-gray-500">frameworks completados</p>
+            <p className="text-sm text-gray-500">frameworks completados de {available.length}</p>
           </div>
         </div>
         <div className="bg-white rounded-2xl p-6 border border-gray-100">
@@ -52,7 +56,8 @@ export default async function DashboardPage() {
           )}
         </div>
       </div>
-      <h2 className="font-display font-bold text-xl text-gray-900 mb-4">Comenzar a aprender</h2>
+      <h2 className="font-display font-bold text-xl text-gray-900 mb-4">Continuar aprendiendo</h2>
+      {recentFrameworks.length === 0 && <p className="text-gray-500">Has completado los frameworks disponibles en tu plan.</p>}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {recentFrameworks.map((fw, i) => (
           <FrameworkCard key={fw.slug} framework={fw} userTier={tier} index={i} />
