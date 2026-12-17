@@ -15,6 +15,8 @@ export default auth((req: NextAuthRequest) => {
 
   const isPublic =
     PUBLIC_PATHS.some((p) => path === p) ||
+    path.startsWith("/learn/") ||
+    /^\/api\/frameworks\/[^/]+\/template$/.test(path) ||
     path.startsWith("/api/auth") ||
     path.startsWith("/api/stripe/webhook") ||
     path.startsWith("/api/mercadopago/webhook") ||
@@ -23,6 +25,9 @@ export default auth((req: NextAuthRequest) => {
   if (isPublic) return NextResponse.next();
 
   if (!session) {
+    if (path.startsWith("/api/")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     return NextResponse.redirect(
       new URL(`/login?callbackUrl=${encodeURIComponent(path)}`, req.url)
     );
