@@ -4,6 +4,19 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+function returnPath() {
+  const raw = new URLSearchParams(window.location.search).get("callbackUrl");
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return "/dashboard";
+  try {
+    const target = new URL(raw, window.location.origin);
+    if (target.origin !== window.location.origin) return "/dashboard";
+    if (target.pathname === "/login" || target.pathname.startsWith("/api/")) return "/dashboard";
+    return target.pathname + target.search + target.hash;
+  } catch {
+    return "/dashboard";
+  }
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -27,7 +40,7 @@ export default function LoginPage() {
         setError("Email o contraseña incorrectos.");
         return;
       }
-      router.push("/dashboard");
+      router.push(returnPath());
       router.refresh();
     } catch {
       setError("Error de conexión. Intenta de nuevo.");
@@ -41,7 +54,7 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      const result = await signIn("resend", { email, redirect: false });
+      const result = await signIn("resend", { email, redirect: false, callbackUrl: returnPath() });
       if (result?.error) {
         setError("Error al enviar el enlace. Verifica tu email e intenta de nuevo.");
         return;
@@ -84,7 +97,7 @@ export default function LoginPage() {
       </div>
 
       <button
-        onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+        onClick={() => signIn("google", { callbackUrl: returnPath() })}
         className="w-full flex items-center justify-center gap-3 py-3 rounded-xl border-2 border-gray-200 font-medium text-gray-700 hover:border-gray-300 transition-all mb-6"
       >
         <svg className="w-5 h-5" viewBox="0 0 24 24">

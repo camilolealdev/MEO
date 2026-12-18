@@ -28,5 +28,9 @@ async function main() {
     }
   }
   console.log(`\nTotal: ${files.length} | fallan: ${bad}`);
+  if (bad > 0 || files.length === 0) process.exitCode = 1;
 }
-main();
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
