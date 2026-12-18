@@ -1,0 +1,27 @@
+name: MEO quality gates
+on:
+  pull_request:
+  push:
+    branches: [main, "fix/sprint-0-20261217", "content/meo-review-20261214"]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      AUTH_SECRET: ci-only-placeholder-never-use-in-production
+      NEXTAUTH_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npx tsx scripts/check-mdx.mts
+      - run: npm run build

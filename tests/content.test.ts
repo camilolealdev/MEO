@@ -11,11 +11,11 @@ const VALID_TIERS = new Set(["free", "pro", "agency"]);
 describe("getAllFrameworks", () => {
   const frameworks = getAllFrameworks();
 
-  it("devuelve un array no vacío (120 frameworks)", () => {
+  it("devuelve un array no vacío (125 frameworks)", () => {
     expect(Array.isArray(frameworks)).toBe(true);
     expect(frameworks.length).toBeGreaterThan(0);
-    // El contenido actual del repo son 120 frameworks MDX.
-    expect(frameworks.length).toBe(120);
+    // El contenido actual del repo son 125 frameworks MDX.
+    expect(frameworks.length).toBe(125);
   });
 
   it("está ordenado por 'number' ascendente", () => {
@@ -108,7 +108,7 @@ describe("coherencia referencial paths -> frameworks", () => {
 
     expect(total).toBeGreaterThan(0);
 
-    // Realidad del contenido actual: las 108 referencias resuelven al 100%.
+    // Realidad del contenido actual: las referencias deben resolver al 100%.
     // Se mantiene un umbral tolerante (>=80%) por si en el futuro se añaden
     // frameworks aún no publicados a una ruta; hoy la lista de faltantes está
     // vacía y así lo afirmamos explícitamente.

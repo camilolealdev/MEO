@@ -18,10 +18,11 @@ export interface Plan {
 interface PricingCardProps {
   plan: Plan;
   index: number;
-  onUpgrade?: (priceId: string) => void;
+  onUpgrade?: (tier: Plan["tier"]) => void;
+  disabled?: boolean;
 }
 
-export function PricingCard({ plan, index, onUpgrade }: PricingCardProps) {
+export function PricingCard({ plan, index, onUpgrade, disabled = false }: PricingCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -54,8 +55,10 @@ export function PricingCard({ plan, index, onUpgrade }: PricingCardProps) {
         ))}
       </ul>
       <button
-        onClick={() => plan.priceId && onUpgrade?.(plan.priceId)}
-        className={cn("w-full py-3 rounded-xl font-display font-bold text-base transition-all",
+        type="button"
+        disabled={disabled}
+        onClick={() => onUpgrade?.(plan.tier)}
+        className={cn("w-full py-3 rounded-xl font-display font-bold text-base transition-all disabled:opacity-50 disabled:cursor-not-allowed",
           plan.highlighted ? "bg-gradient-meo text-white hover:opacity-90 shadow-lg" : "border-2 border-gray-200 text-gray-700 hover:border-violet-300")}
       >
         {plan.cta}

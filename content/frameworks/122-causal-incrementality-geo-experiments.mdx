@@ -1,0 +1,69 @@
+---
+title: "CIE - Causal Incrementality & Geo Experiments"
+number: 122
+slug: "causal-incrementality-geo-experiments"
+category: "avanzado"
+tier: "agency"
+estimatedMinutes: 60
+paths: ["enterprise", "agencias", "ecommerce"]
+updatedAt: "2026-12-14"
+resources:
+  - title: "Meridian: introducción oficial"
+    url: "https://developers.google.com/meridian/docs/basics/meridian-introduction"
+  - title: "Meridian GeoX: implementación"
+    url: "https://developers.google.com/meridian/geox/implementation-of-geo-testing"
+  - title: "Google Ads Conversion Lift"
+    url: "https://support.google.com/google-ads/answer/12003020?hl=en"
+---
+
+## Definición
+
+**Incrementalidad causal** estima qué conversiones o valor adicional produjo una intervención frente a un escenario comparable sin intervención. El ROAS que reporta una plataforma atribuye resultados; **no demuestra por sí solo causalidad**.
+
+## Problema y aplicación
+
+Útil para decidir inversiones, contrastar la atribución con resultados reales y calibrar un MMM. Antes de lanzar un experimento, comprobar volumen, comparabilidad y posibilidad de aislar el tratamiento.
+
+## Protocolo
+
+1. Formular hipótesis, variable de tratamiento, métrica primaria y horizonte **antes** de mirar resultados.
+2. Elegir aleatorización de personas, grupos o geografías; documentar restricciones y posibles interferencias.
+3. Estimar potencia mínima, estacionalidad, retraso de compra y calidad del histórico.
+4. Preparar pretest: validar tendencias, integridad de eventos y ausencia de shocks asimétricos evidentes.
+5. Ejecutar con cambios controlados y registro de cualquier desviación.
+6. Analizar lift absoluto y relativo, intervalo de incertidumbre, costo por conversión incremental e iROAS cuando proceda.
+7. Replicar cuando la incertidumbre sea elevada y usar los resultados para calibrar presupuestos y modelos.
+
+## KPIs
+
+| Indicador | Uso |
+| --- | --- |
+| Lift absoluto | Diferencia entre resultados y contrafactual estimado. |
+| Lift relativo | Lift / contrafactual estimado, cuando el denominador sea válido. |
+| iCPA | Inversión incremental / conversiones incrementales. |
+| iROAS | Valor incremental / inversión incremental. |
+| Intervalo de incertidumbre | Evita declarar victorias con muestras débiles. |
+
+## Caso LATAM
+
+Un ecommerce de Colombia con operaciones en ciudades comparables puede diseñar un geo-test con regiones de control y tratamiento. Si no hay volumen o los mercados difieren demasiado, **no** debe simular causalidad con un simple antes/después.
+
+## Herramientas y límites
+
+Google Meridian es un MMM de código abierto; Meridian GeoX apoya experimentos geográficos. Un buen modelo no reemplaza diseño experimental ni corrige automáticamente sesgos. La elegibilidad para Conversion Lift varía por cuenta, campaña y región.
+
+## Conexiones MEO
+
+MMM (#77), Attribution (#43), Unified Measurement (#83), Performance Marketing (#97), Profit/LTV (#123).
+
+## Comprobación
+
+1. ¿Por qué ROAS e iROAS no son intercambiables?
+2. ¿Qué contaminación invalidaría un geo-test?
+3. ¿Qué decisiones quedarían en suspenso ante un intervalo amplio?
+
+## Fuentes
+
+- [Meridian](https://developers.google.com/meridian/docs/basics/meridian-introduction)
+- [GeoX](https://developers.google.com/meridian/geox/implementation-of-geo-testing)
+- [Conversion Lift](https://support.google.com/google-ads/answer/12003020?hl=en)

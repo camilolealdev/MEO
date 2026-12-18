@@ -1,0 +1,70 @@
+---
+title: "AMGE - Agentic Marketing Governance & Evaluation"
+number: 124
+slug: "agentic-marketing-governance-evaluation"
+category: "emergente"
+tier: "agency"
+estimatedMinutes: 60
+paths: ["enterprise", "agencias", "ia-futuro"]
+updatedAt: "2026-12-14"
+resources:
+  - title: "NIST AI Risk Management Framework"
+    url: "https://www.nist.gov/itl/ai-risk-management-framework"
+  - title: "OWASP Agentic Applications Top 10 2026"
+    url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - title: "NIST Generative AI Profile"
+    url: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+---
+
+## Definición
+
+**Agentic Marketing Governance & Evaluation** controla el riesgo de agentes de IA capaces de consultar CRM, publicar contenidos, enviar campañas y modificar presupuestos. Una respuesta creativa convincente no prueba que el agente sea seguro para actuar.
+
+## Principios
+
+- Mínimo privilegio por usuario, herramienta y cliente (tenant).
+- **Borrador por defecto**; aprobación humana previa a envíos, publicaciones y movimientos de dinero.
+- Separación de documentos externos (datos no confiables) de instrucciones autorizadas.
+- Registro auditable sin guardar información personal innecesaria.
+- Límites de gasto, idempotencia y reversión en cada integración.
+
+## Ciclo de implementación
+
+1. Inventariar agentes, herramientas, datos, responsables y autonomía efectiva.
+2. Clasificar tareas por irreversibilidad, impacto económico, privacidad y reputación.
+3. Definir allowlists, scopes, topes y operaciones sometidas a confirmación explícita.
+4. Construir un conjunto de evaluaciones con casos típicos, errores y ataques de prompt injection indirecto.
+5. Ejecutar pruebas de permisos, exactitud con fuentes, seguridad, costo por tarea útil y recuperación ante fallos.
+6. Desplegar por etapas con monitoreo de deriva y procedimiento de apagado e incidente.
+
+## Métricas
+
+- Solicitudes fuera de alcance bloqueadas correctamente.
+- Acciones sin autorización por 1.000 ejecuciones.
+- Tasa de tareas aprobadas tras revisión humana.
+- Precisión factual en muestra auditada con fuentes.
+- Tareas útiles por costo y tiempo de recuperación ante incidente.
+
+## Ejemplo aplicado a MEO
+
+Un agente puede preparar un borrador de campaña, pero no modificar presupuesto en Meta Ads ni enviar correos automáticamente por una instrucción insertada en una página web. Las pruebas deben demostrar ese bloqueo.
+
+## Límites
+
+NIST y OWASP son referencias de gestión de riesgos; no certifican por sí mismas un agente ni su cumplimiento normativo. La implementación debe revisar reglas y consentimientos aplicables.
+
+## Conexiones MEO
+
+Vibe Marketing (#117), AI Disclosure (#120), Governance (#85), Data Orchestration (#78) y Privacy (#27).
+
+## Comprobación
+
+1. ¿Quién autoriza una campaña o gasto?
+2. ¿Cómo detectarías elevación de privilegios por documento externo?
+3. ¿Qué datos mínimos se necesitan para auditar una ejecución?
+
+## Fuentes
+
+- [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
+- [OWASP Agentic Top 10](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
+- [NIST GenAI](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)

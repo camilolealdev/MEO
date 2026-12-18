@@ -4,14 +4,19 @@ number: 118
 slug: "agentic-commerce-optimization"
 category: "emergente"
 tier: "agency"
-estimatedMinutes: 45
+estimatedMinutes: 50
+updatedAt: "2026-12-14"
 paths: ["ecommerce","enterprise","ia-futuro"]
 resources:
   - title: "Blog oficial de Google Search"
     url: "https://developers.google.com/search/blog"
     desc: "Novedades de Búsqueda y la Search API"
-  - title: "Wikipedia: Large language model"
-    url: "https://en.wikipedia.org/wiki/Large_language_model"
+  - title: "Google - Universal Commerce Protocol"
+    url: "https://developers.google.com/merchant/ucp/"
+  - title: "OpenAI - comercio y feeds de productos"
+    url: "https://developers.openai.com/commerce/guides/overview"
+  - title: "OpenAI - Product Discovery marzo 2026"
+    url: "https://openai.com/index/powering-product-discovery-in-chatgpt/"
 ---
 
 ## Definición base
@@ -24,7 +29,7 @@ Ser elegible y recomendable cuando la decisión de compra la media un agente, no
 
 ### Pilares Principales
 1. **Datos de producto estructurados**: atributos, precios, disponibilidad y políticas completos, consistentes y legibles por máquina.
-2. **Exposición vía protocolos**: MCP como capa base de acceso a datos; ACP (checkout en ChatGPT) y UCP (recorrido completo en Google AI Mode/Gemini). La mayoría de minoristas necesitará soportar al menos dos.
+2. **Interfaces de comercio**: feeds, conectores y APIs de inventario. UCP, ACP y MCP tienen funciones distintas; MCP no es obligatorio para SEO ni hay un número universal de protocolos que un comercio deba adoptar.
 3. **Señales de calidad**: reseñas detalladas en texto, que los agentes usan para juzgar calidad.
 4. **Gobernanza**: control de precios, inventario y devoluciones para que el agente no prometa lo que el negocio no puede cumplir.
 5. **Medición**: pedidos originados por agentes, atribuidos por separado.
@@ -51,8 +56,8 @@ Sin datos de ROI independientes todavía. Material de proveedores y agencias; tr
 
 ## Estado del arte (2026)
 
-- **Fragmentación de protocolos**: ACP, UCP y MCP conviven; no hay ganador definido.
-- **Cambios rápidos**: según una fuente, OpenAI retiró el checkout nativo de ChatGPT en marzo de 2026 porque los usuarios navegaban pero no compraban. Verificar el estado vigente antes de invertir.
+- **Fragmentación de integraciones**: feeds, ACP, UCP y MCP son interfaces con diferente propósito, soporte y elegibilidad. Priorizar calidad del catálogo y documentación vigente.
+- **Cambio verificado (24 marzo 2026)**: OpenAI comunicó que prioriza descubrimiento y experiencia de checkout del comercio frente a la primera versión de Instant Checkout. Las herramientas y capacidades posteriores, incluido ChatGPT Wallet, evolucionan: confirmar el producto y la elegibilidad antes de invertir.
 - **Calidad de fuentes**: casi todo el material proviene de proveedores que se benefician de la adopción.
 
 ---
@@ -73,7 +78,7 @@ Conéctalo con el framework de adquisición, medición o experiencia que corresp
 
 1. Auditar el catálogo: completitud de atributos, precios, stock y políticas.
 2. Corregir los datos de mayor volumen primero.
-3. Exponer el catálogo por MCP o UCP, y evaluar ACP si vendes en ChatGPT.
+3. Mantener feeds actualizados y considerar UCP, ACP o integraciones MCP solamente cuando exista soporte y necesidad concreta de la superficie de compra.
 4. Activar reseñas con texto detallado.
 5. Medir pedidos de agentes como canal separado y revisar mensualmente.
 
@@ -92,4 +97,7 @@ GEO (#20 GSEO), LLMO (#5), Entity SEO (#18), Reseñas y reputación (#25), CDP I
 
 ## Fuentes
 
-- Investigación MEO 2026 (inriver, paz.ai, FourWeekMBA, Yotpo; fuentes de proveedor, sin verificación independiente)
+- [Google - UCP](https://developers.google.com/merchant/ucp/)
+- [OpenAI - Partner Playbook](https://developers.openai.com/commerce/guides/overview)
+- [OpenAI - Product Discovery, 24 marzo 2026](https://openai.com/index/powering-product-discovery-in-chatgpt/)
+- [OpenAI - ChatGPT Wallet, noviembre de 2026](https://openai.com/index/introducing-chatgpt-wallet/)
