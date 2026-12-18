@@ -1,6 +1,6 @@
 # Auditoría editorial MEO — 14/12/2026
 
-Base: `camilolealdev/MEO`, `main@bedec42`, 120 frameworks antes del cambio. Resultado editorial propuesto: 125 frameworks en seis rutas.
+Base: `camilolealdev/MEO`, `main@bedec42`, 120 frameworks antes del cambio. Resultado editorial integrado: 125 frameworks en seis rutas. PR #1 y #2 fusionados a main el 17/12/2026 (Bogotá), commit [3212f5b](https://github.com/camilolealdev/MEO/commit/3212f5bff6b018e252d72827686ec7a2099eb7d5).
 
 ## Brechas y correcciones
 
@@ -26,11 +26,11 @@ Base: `camilolealdev/MEO`, `main@bedec42`, 120 frameworks antes del cambio. Resu
 
 Cada ficha debe incluir decisión, pasos, KPI con denominador, ejemplo contextual, límites, evaluación y fuentes primarias. Evitar cifras de ROI sin método, afirmar que una impresión equivale a visita, o confundir correlación con causalidad. Las APIs, los protocolos y las reglas por jurisdicción se revisan antes de implementar.
 
-## QA antes de merge
+## QA de integración
 
-Ejecutar `npm ci`, `npm run lint`, `npm run typecheck`, `npm run test`, `npx tsx scripts/check-mdx.mts`, `npm run build`. Esta revisión no ejecuta Docker ni entornos sandbox de Stripe, Mercado Pago o PayPal; no modificar despliegues. Coordinar con rama técnica `ci/postgres-integration-20261125`.
+El workflow [post-push a main](https://github.com/camilolealdev/MEO/actions/runs/50200082565) aprobó instalación (npm ci --legacy-peer-deps), lint, typecheck, 42 tests en 9 suites, 125 MDX compilados sin errores y build. Los tests verifican estructura, unicidad de slug/número y referencias de las rutas. No verifican la exactitud de cada afirmación, disponibilidad de enlaces ni pertinencia de las fuentes. La auditoría editorial completa, revisión de enlaces y actualización por framework siguen pendientes; las referencias que se enumeran abajo corresponden a la auditoría original y no se revalidaron en la actualización documental del 18/12/2026. No se ejecutaron Docker, pagos sandbox ni migraciones. Coordinar con la rama técnica ci/postgres-integration-20261125.
 
-## Referencias oficiales
+## Referencias de la auditoría original
 
 - https://developers.google.com/search/blog/2026/12/search-generative-ai-insights
 - https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms
